@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – LiveJournal PageRank</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <span class="logo">LiveJournal PageRank</span>
+  </div>
+  <div class="nav-right">
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <nav class="sidebar-nav">
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="search.html">Search Node</a>
+    <a href="top10.html">Top 10 Nodes</a>
+    <a href="charts.html">Charts</a>
+    <a href="clusters.html">Clusters</a>
+  </nav>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="page-container">
+
+  <!-- Hero Section -->
+  <div class="dashboard-hero">
+    <h1 class="hero-title">LiveJournal Network Analysis Dashboard</h1>
+    <p class="hero-subtitle">Real-time PageRank Analytics and Graph Clustering Insights</p>
+  </div>
+
+  <!-- Quick Stats Overview (Top Node removed) -->
+  <div class="stats-overview">
+    <div class="stat-highlight stat-primary">
+      <div class="stat-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Total Nodes</div>
+        <div class="stat-value" id="quick-nodes">-</div>
+      </div>
+    </div>
+
+    <div class="stat-highlight stat-success">
+      <div class="stat-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="2" x2="12" y2="22"></line>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Total Edges</div>
+        <div class="stat-value" id="quick-edges">-</div>
+      </div>
+    </div>
+
+    <div class="stat-highlight stat-info">
+      <div class="stat-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-label">Avg Degree</div>
+        <div class="stat-value" id="quick-degree">-</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Statistics Section -->
+  <h2>Network Statistics</h2>
+  <div class="grid-3" id="stats-cards">
+    <div class="card skeleton"><div class="skeleton-text"></div></div>
+    <div class="card skeleton"><div class="skeleton-text"></div></div>
+    <div class="card skeleton"><div class="skeleton-text"></div></div>
+  </div>
+
+  <!-- Performance Metrics Section -->
+  <h2 style="margin-top:30px;">Algorithm Performance</h2>
+  <div class="grid-3" id="perf-cards">
+    <div class="card skeleton"><div class="skeleton-text"></div></div>
+    <div class="card skeleton"><div class="skeleton-text"></div></div>
+    <div class="card skeleton"><div class="skeleton-text"></div></div>
+  </div>
+
+  <!-- Network Insights Section -->
+  <h2 style="margin-top:30px;">Network Insights</h2>
+  <div class="insights-grid">
+    <div class="insight-card insight-primary">
+      <h3>Network Density</h3>
+      <div class="insight-value" id="network-density">-</div>
+      <p class="insight-desc">Ratio of actual connections to possible connections</p>
+    </div>
+
+    <div class="insight-card insight-success">
+      <h3>Average Clustering</h3>
+      <div class="insight-value" id="avg-clustering">-</div>
+      <p class="insight-desc">Tendency of nodes to form tightly connected groups</p>
+    </div>
+
+    <div class="insight-card insight-info">
+      <h3>Graph Sparsity</h3>
+      <div class="insight-value" id="graph-sparsity">-</div>
+      <p class="insight-desc">Measure of empty connections in the network</p>
+    </div>
+  </div>
+
+  <!-- System Status -->
+  <div class="system-status">
+    <div class="status-header">
+      <h3>System Status</h3>
+      <span class="status-badge status-online">Online</span>
+    </div>
+    <div class="status-grid">
+      <div class="status-item">
+        <span class="status-label">Algorithm:</span>
+        <span class="status-value">PageRank with K-Means Clustering</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Convergence:</span>
+        <span class="status-value">Achieved</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Last Sync:</span>
+        <span class="status-value" id="last-sync">-</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

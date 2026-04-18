@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top 10 Nodes – LiveJournal PageRank</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/top10.js" defer></script>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <span class="logo">LiveJournal PageRank</span>
+  </div>
+  <div class="nav-right">
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <nav class="sidebar-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="search.html">Search Node</a>
+    <a href="top10.html" class="active">Top 10 Nodes</a>
+    <a href="charts.html">Charts</a>
+    <a href="clusters.html">Clusters</a>
+  </nav>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="page-container">
+
+  <h2>Top 10 Nodes by PageRank</h2>
+
+  <div class="card">
+    <table class="data-table" id="top10-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Node ID</th>
+          <th>PageRank</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="3" class="loading-text">Loading...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

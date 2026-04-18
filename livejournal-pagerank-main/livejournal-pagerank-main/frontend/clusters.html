@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clusters – LiveJournal PageRank</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/clusters.js" defer></script>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <span class="logo">LiveJournal PageRank</span>
+  </div>
+  <div class="nav-right">
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <nav class="sidebar-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="search.html">Search Node</a>
+    <a href="top10.html">Top 10 Nodes</a>
+    <a href="charts.html">Charts</a>
+    <a href="clusters.html" class="active">Clusters</a>
+  </nav>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="page-container">
+
+  <h2>K-Means Clusters Overview</h2>
+
+  <div class="cluster-summary-grid" id="cluster-cards">
+    <!-- Filled by clusters.js -->
+  </div>
+
+  <div class="interpretation-box">
+    <h3>Cluster Interpretation</h3>
+    <p id="interpretation-text">Loading cluster analysis...</p>
+  </div>
+
+  <h2 style="margin-top:30px;">Cluster Analysis</h2>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Cluster Distribution</h3>
+      <canvas id="clusterDistChart"></canvas>
+      <p id="dist-error" class="error-text"></p>
+    </div>
+
+    <div class="card centroids-card">
+      <h3>Cluster Centroids</h3>
+      <div class="centroid-scroll" id="centroid-list">
+        <!-- Filled by clusters.js -->
+      </div>
+      <p id="centroid-error" class="error-text"></p>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px;">Sample Nodes (Top 30)</h2>
+
+  <div class="card">
+    <div class="table-controls">
+      <input type="text" id="table-search" placeholder="Search nodes..." class="table-search">
+      <select id="cluster-filter" class="cluster-filter">
+        <option value="">All Clusters</option>
+      </select>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">Node <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(1)">PageRank <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(2)">In-Degree <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(3)">Out-Degree <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(4)">Cluster <span class="sort-icon">↕</span></th>
+        </tr>
+      </thead>
+      <tbody id="cluster-table-body">
+        <tr><td colspan="5" class="loading-text">Loading...</td></tr>
+      </tbody>
+    </table>
+
+    <p id="cluster-error" class="error-text"></p>
+  </div>
+
+</div>
+
+<div class="side-panel" id="side-panel">
+  <div class="side-panel-header">
+    <h3>Node Profile</h3>
+    <button class="close-panel" onclick="closeSidePanel()">×</button>
+  </div>
+  <div class="side-panel-content" id="side-panel-content">
+    <!-- Filled dynamically -->
+  </div>
+</div>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charts – LiveJournal PageRank</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/charts.js" defer></script>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <span class="logo">LiveJournal PageRank</span>
+  </div>
+  <div class="nav-right">
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <nav class="sidebar-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="search.html">Search Node</a>
+    <a href="top10.html">Top 10 Nodes</a>
+    <a href="charts.html" class="active">Charts</a>
+    <a href="clusters.html">Clusters</a>
+  </nav>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="page-container">
+
+  <h2>Convergence Over Iterations</h2>
+  <div class="card">
+    <div class="chart-description">
+      <p>This chart shows how the PageRank algorithm converges over iterations. The error decreases exponentially, indicating successful convergence.</p>
+    </div>
+    <div class="chart-badge">
+      <span class="badge-label">Total Iterations:</span>
+      <span class="badge-value" id="iteration-count">-</span>
+    </div>
+    <canvas id="convergenceChart" height="80"></canvas>
+  </div>
+
+  <h2 style="margin-top:30px;">PageRank Distribution</h2>
+  <div class="card">
+    <div class="chart-description">
+      <p>Distribution of nodes across PageRank ranges. Most nodes have low PageRank values, with few highly influential nodes.</p>
+    </div>
+    <canvas id="distributionChart" height="80"></canvas>
+  </div>
+
+</div>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

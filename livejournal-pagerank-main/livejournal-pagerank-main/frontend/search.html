@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Node – LiveJournal PageRank</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/search.js" defer></script>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <span class="logo">LiveJournal PageRank</span>
+  </div>
+  <div class="nav-right">
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <nav class="sidebar-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="search.html" class="active">Search Node</a>
+    <a href="top10.html">Top 10 Nodes</a>
+    <a href="charts.html">Charts</a>
+    <a href="clusters.html">Clusters</a>
+  </nav>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="page-container search-page">
+
+  <div class="search-center">
+    <h2>Search Node Rank</h2>
+    <div class="card search-card">
+      <div class="search-row">
+        <input type="text" id="nodeId" placeholder="Enter Node ID, e.g. 12345" autocomplete="off">
+        <button id="searchBtn">Search</button>
+      </div>
+      <p class="error-msg" id="search-error"></p>
+    </div>
+  </div>
+
+  <div id="search-result" class="search-result"></div>
+
+</div>
+
+<script src="js/menu.js"></script>
+</body>
+</html>

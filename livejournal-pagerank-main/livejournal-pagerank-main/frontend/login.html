@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – LiveJournal PageRank Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+
+<div class="login-card">
+  <div class="login-header">
+    <h2>LiveJournal PageRank</h2>
+    <p class="subtitle">Analytics Dashboard</p>
+  </div>
+
+  <div class="login-form">
+    <input type="text" id="username" placeholder="Username" autocomplete="username">
+    <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+    <button onclick="login()">Login</button>
+    <p class="error-msg" id="err"></p>
+  </div>
+</div>
+
+<script>
+function login() {
+  const u = document.getElementById("username").value.trim();
+  const p = document.getElementById("password").value.trim();
+  const err = document.getElementById("err");
+
+  if (!u || !p) {
+    err.textContent = "Please enter username and password.";
+    return;
+  }
+
+  if (u === "admin" && p === "admin") {
+    sessionStorage.setItem("loggedIn", "true");
+    window.location.href = "dashboard.html";
+  } else {
+    err.textContent = "Invalid credentials. Use admin / admin.";
+  }
+}
+
+document.getElementById("password").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") login();
+});
+</script>
+
+</body>
+</html>
